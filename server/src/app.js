@@ -26,8 +26,9 @@ const whiteList = [
     "https://crud-angular-2at2-kitl-danielconduris-projects.vercel.app/",
     "https://localhost:4200",
     "https://pruebasinventario.me",
-    "https://crud-angular-eta.vercel.app"
-    //"https://inventario-espoch.rubenvn.com",
+    "https://crud-angular-eta.vercel.app",
+    "https://pruebasinventario.com/",
+    "https://pruebasinventario.com"
   ];
   app.use(
     cors({
