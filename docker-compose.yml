@@ -1,15 +1,15 @@
 version: '3.8'
 
 services:
-  frontend:
-    build:
-      context: ./client
-      dockerfile: Dockerfile
-    container_name: angular_frontend
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
+  # frontend:
+  #   build:
+  #     context: ./client
+  #     dockerfile: Dockerfile
+  #   container_name: angular_frontend
+  #   ports:
+  #     - "80:80"
+  #   depends_on:
+  #     - backend
 
   backend:
     build:
