@@ -219,7 +219,7 @@ export class ModificarProductoComponent implements OnInit {
     })
   }
 
-  ngOnDestroy(): void { //Sino se destruye re realiza varias peticiones
+  ngOnDestroy(): void { //Sino se destruye, realiza varias peticiones
     this.destroy$.next({});
     this.destroy$.complete();
   };

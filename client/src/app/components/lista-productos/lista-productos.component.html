@@ -79,9 +79,9 @@
           <th class="th-head">
             <div class="d-flex">Precio</div>
           </th>
-          <th class="th-head">
+          <!-- <th class="th-head">
             <div class="d-flex">Proveedor</div>
-          </th>
+          </th> -->
           <th class="th-head">
             <div class="d-flex">Estado</div>
           </th>
@@ -124,11 +124,11 @@
               {{producto.int_producto_precio}}
             </div>
           </td>
-          <td>
+          <!-- <td>
             <div class="content-td">
               {{producto.str_producto_proveedor}}
             </div>
-          </td>
+          </td> -->
           <td *ngIf="producto.str_producto_estado === 'ACTIVO'">
             <div class="estado">
               <div class="activo">

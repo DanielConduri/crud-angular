@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { ProductosModule } from '../productos/productos.module';
 import { DomSanitizer } from '@angular/platform-browser';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map} from 'rxjs/operators';
 
 
 interface ImageItem {
@@ -60,13 +61,11 @@ export class DescripcionComponent implements OnInit {
 
   cod: string | null = null;
   codigoProducto: string | null = null;
-  productosFiltrados: dataProductos[] = []; // Array para guardar los resultados
+  productosFiltrados: dataProductos[] = []; 
   dataProduct!: any;
   data: any;
   url_imagenes: string[] = [];
   url_images: string[] = [];
-  
-  private urlProducts = 'https://crud-angular-production-ed75.up.railway.app/productos';
   isLoading!: boolean;
   isMobile = false;
 
@@ -77,64 +76,34 @@ export class DescripcionComponent implements OnInit {
     return this.sanitizer.bypassSecurityTrustUrl(url);
   }
   ngOnInit(): void {
-    // const productName = this.route.snapshot.paramMap.get('product');
-    // console.log('name', productName)
+    // this.getUrlImage().subscribe(url => {
+    //   this.image = url;
+    // });
+    //const productName = this.route.snapshot.paramMap.get('product');
+    //console.log('name', productName)
     this.isLoading = true;
 
-    //Recuperar valor de un componente anterior
     this.route.paramMap.subscribe(params => {
       this.nameProduct = params.get('product');
       if (this.nameProduct)
-        this.nombre_parametro = this.nameProduct
-        //console.log('parámetro nombre recibido', this.nombre_parametro)
+        this.nombre_parametro = this.nameProduct;
     })
 
     this.route.queryParams.subscribe(params => {
       this.codigo_parametro = params['code'];
-      //console.log('parámetro de consulta recibido', this.codigo_parametro)
     });
-
-    // this.http.get<productosModel>(this.urlProducts).subscribe(
-    //   (response) => {
-    //     this.data = response.body;
-    //     console.log(this.data)
-
-    //     this.productosFiltrados = this.data.filter((producto: dataProductos) =>
-    //       producto.str_producto_codigo === this.codigo
-    //     );
-
-    //     console.log('Productos filtrados:', this.productosFiltrados);
-    //     //this.image = this.productosFiltrados[0].str_producto_image;
-    //   },
-    //   error => {
-    //     console.log(error)
-    //   }
-    // )
     this.getProductoCodigo();
   }
   onImageError(event: any): void {
-    event.target.src = 'assets/placeholder.png'; // Fallback image
+    event.target.src = 'assets/placeholder.png';
   }
 
   datosf!: any;
-  // Imagen seleccionada
-  producto = {
-    titulo: "Producto de Ejemplo",
-    descripcion: "Este es un producto increíble con múltiples características.",
-    precio: 29.99,
-    imagenes: [
-      "https://m.media-amazon.com/images/I/61RDnKQYBSL._AC_SL1200_.jpg",
-    ]
-  };
 
-  //imagenSeleccionada: string = this.producto.imagenes[0]; // Primera imagen por defecto
   imagenSeleccionada!: string;
-  cantidadPorPagina: number = 3; // Número de imágenes visibles a la vez
-
-
-  // Índice de la primera imagen visible en la lista
+  cantidadPorPagina: number = 3;
   indiceInicio: number = 0;
-  maxVisibles: number = 3; // Número de miniaturas visibles a la vez
+  maxVisibles: number = 3; 
 
   seleccionarImagen(imagen: string) {
     this.imagenSeleccionada = imagen;
@@ -156,20 +125,30 @@ export class DescripcionComponent implements OnInit {
     const totalImagenes = this.url_images.length;
   
     if (totalImagenes <= this.cantidadPorPagina) {
-      return this.url_images; // Si hay menos de 3 imágenes, mostramos todas.
+      return this.url_images;
     }
-  
-     // Si al avanzar quedan menos de 3 imágenes, mostramos las últimas 3
+
+
     if (this.indiceInicio + this.cantidadPorPagina >= totalImagenes) {
-      // Mostrar las últimas `cantidadPorPagina` imágenes sin perder la continuidad
       return this.url_images.slice(totalImagenes - this.cantidadPorPagina);
     }
   
     return this.url_images.slice(this.indiceInicio, this.indiceInicio + this.cantidadPorPagina);
   }
 
-  
+//  getUrlImage(): Observable<string> {
+//   return this.srvProductos.getProductoCodigo(this.codigo_parametro).pipe(
+//     takeUntil(this.destroy$),
+//     map((data: any) => {
+//       const imagen = data.body.json_producto_imagenes.imagenes[0];
+//       this.imagenSeleccionada = imagen;
+//       return imagen;
+//     })
+//   );
+// }
+
   getProductoCodigo() {
+
     this.srvProductos.getProductoCodigo(this.codigo_parametro)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -178,11 +157,10 @@ export class DescripcionComponent implements OnInit {
           this.srvProductos = data.body;
           this.datosf = data.body;
 
-          // this.image = data.body.str_producto_image;
-          // this.name = data.body.str_producto_nombre;
-          // this.price = data.body.int_producto_precio;
-          // this.description = data.body.str_producto_descripcion;
-
+          this.image = data.body.str_producto_image;
+          this.name = data.body.str_producto_nombre;
+          this.price = data.body.int_producto_precio;
+          this.description = data.body.str_producto_descripcion;
           
           this.url_images = this.datosf.json_producto_imagenes.imagenes;
           this.imagenSeleccionada = this.url_images[0];

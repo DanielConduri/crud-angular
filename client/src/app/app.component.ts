@@ -1,12 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { Router, RoutesRecognized } from '@angular/router';
+import { Router } from '@angular/router';
 import { ProductosService } from './core/services/productos.service';
 import Swal from 'sweetalert2';
 import { DatePipe } from '@angular/common';
 import { ModalService } from './core/services/modal.service';
-import { productosModel, dataProductos } from './core/models/productos';
-
+import { productosModel } from './core/models/productos';
 
 import { Layouts } from './layout/layout';
 @Component({
@@ -54,7 +53,7 @@ export class AppComponent  implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log('ngOnInit');
+    //console.log('ngOnInit');
     setTimeout(() => {
       this.isLoading = false;
       Swal.close();

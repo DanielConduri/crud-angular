@@ -2,7 +2,7 @@ import { DataTypes } from "sequelize";
 import { sequelize } from "../database/database.js";
 import { Categorias } from "./categoria.js";
 
-export const Productos = sequelize.define('productos',{  //Define un nuevo esuquema (nombreTabla, )
+export const Productos = sequelize.define('productos',{
     int_producto_id:{
         type: DataTypes.INTEGER,
         primaryKey: true,
