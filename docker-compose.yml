@@ -17,6 +17,6 @@ services:
       dockerfile: Dockerfile
     container_name: node_backend
     ports:
-      - "8000:8000"
+      - "8001:8001"
     environment:
       - NODE_ENV=production
