@@ -8,7 +8,7 @@ import client from 'prom-client';
 const app = express();
 
 app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', 'https://pruebasinventario.com/');
+  res.header('Access-Control-Allow-Origin', 'https://app.pruebasinventario.com/');
   //res.header('Access-Control-Allow-Origin', 'http://localhost:3002/');
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
   res.header('Access-Control-Allow-Headers', 'Content-Type');
@@ -27,8 +27,8 @@ const whiteList = [
     "https://localhost:4200",
     "https://pruebasinventario.me",
     "https://crud-angular-eta.vercel.app",
-    "https://pruebasinventario.com/",
-    "https://pruebasinventario.com"
+    "https://app.pruebasinventario.com/",
+    "https://app.pruebasinventario.com"
   ];
   app.use(
     cors({

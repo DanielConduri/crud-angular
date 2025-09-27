@@ -8,7 +8,7 @@
 
 export const environment = {
   production: true,
-  url: 'https://pruebasinventario.com/',
-  urlApi: 'https://pruebasinventario.com/apiv4/',
+  url: 'https://app.pruebasinventario.com/',
+  urlApi: 'https://app.pruebasinventario.com/apiv4/',
   baseUrl: ""
 };
