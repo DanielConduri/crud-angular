@@ -7,6 +7,4 @@ export const environment = {
   //urlApi: 'http://localhost:3002/',
   urlApi: 'http://localhost:8001/apiv4/'
 
-  // urlOneDriveService: 'https://emailrelay.espoch.edu.ec/WebCorreoInstitucional/ServiciosCorreos/TokenOneDrive',
-  // CodigoSistemaOneDrive: 'ARCHPOLI',
 };
