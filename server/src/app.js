@@ -2,8 +2,7 @@ import express from "express"
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import indexRoutes from "./routes/index.routes.js";
-
-import client from 'prom-client';
+//import client from 'prom-client';
 
 const app = express();
 
@@ -37,12 +36,11 @@ const whiteList = [
 
 app.use(indexRoutes);  
 
-// Creamos un registro de métricas
-const register = new client.Registry();
-// Endpoint para exponer las métricas
-app.get('/metrics', async (req, res) => {
-  res.set('Content-Type', register.contentType);
-  res.end(await register.metrics());
-});
+// metrics
+// const register = new client.Registry();
+// app.get('/metrics', async (req, res) => {
+//   res.set('Content-Type', register.contentType);
+//   res.end(await register.metrics());
+// });
 
 export default app;

@@ -20,6 +20,9 @@ export interface dataProductos {
     str_producto_image: string;
     dt_fecha_creacion: string;
     str_producto_url: string;
+    json_producto_imagenes: {
+        imagenes: string[]
+    };
 
 }
 
@@ -64,6 +67,9 @@ export interface EstadosData {
     str_producto_image: string;
     dt_fecha_creacion: string;
     str_producto_url: string;
+    json_producto_imagenes: {
+        imagenes: string[]
+    };
 }
   
 
