@@ -1,17 +1,12 @@
 import { Injectable } from '@angular/core';
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  RouterStateSnapshot,
-  UrlTree,
-} from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CasClient } from '../security/CasClient/CasClient';
 
 @Injectable({
   providedIn: 'root',
 })
-export class PermisoGuard implements CanActivate {
+export class PermisoGuard  {
   constructor(private casclient: CasClient) {}
   canActivate():
     | Observable<boolean | UrlTree>
