@@ -430,7 +430,7 @@ overlay {
   margin-bottom: 25px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+
   width: 100%;
   flex-grow: 1; /* Hace que el contenedor de detalles crezca para llenar el espacio restante */
 }
