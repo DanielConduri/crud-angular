@@ -26,10 +26,7 @@ async function startServer() {
 
 
 const obtenerProductos = async (req, res) => {
-
-    //console.log('Antes de ejecutar el servidor');
     //const serverDos = await startServer();
-    //console.log('Ejecutando servidor 2 en el puerto 8000 /n', serverDos);
     console.log(req.query)
     let datosProductos;
     if(req.query.route == 1){
@@ -39,14 +36,12 @@ const obtenerProductos = async (req, res) => {
     } else {
         datosProductos = await Productos.findAll();
     }
-    console.log(datosProductos.length)
-    //console.log(datosProductos.length)
     // const resultados = datosProductos.map(objeto => {
     //     return {
     //         producto: objeto.dataValues,
     //     };
     // });
-    //console.log(resultados);
+
     try {
         if (datosProductos.length === 0 || !datosProductos) {
             return res.json({
@@ -68,7 +63,6 @@ const obtenerProductos = async (req, res) => {
 
 const findProductos = async (req, res) => {
     const { data } = req.params;
-    //console.log(data)
     let data2 = data.toUpperCase();
     
     try {
@@ -80,7 +74,6 @@ const findProductos = async (req, res) => {
             }
         });
         
-        //console.log(getData[0]);
         if(getData.length === 0) {
             return res.json({
                 status: false,
@@ -101,15 +94,12 @@ const findProductos = async (req, res) => {
 
 const obtenerProductoId = async (req, res) => {
     const { id } = req.params;
-    //console.log(id);
-
     try {
         const producto = await Productos.findOne({
             where: {
                 int_producto_id: id
             }
         });
-        //console.log(producto)
 
         if (!producto) {
             return res.json({
@@ -134,15 +124,12 @@ const obtenerProductoId = async (req, res) => {
 
 const obtenerProductoCodigo = async (req, res) => {
     const { codigo} = req.params;
-    //console.log(id);
-
     try {
         const producto = await Productos.findOne({
             where: {
                 str_producto_codigo: codigo
             }
         });
-        //console.log(producto)
 
         if (!producto) {
             return res.json({
@@ -164,8 +151,6 @@ const obtenerProductoCodigo = async (req, res) => {
 
 };
 const insertarProducto = async (req, res) => {
-    console.log(req.body);
-    
     const {
         str_producto_codigo,
         str_producto_nombre,
@@ -182,7 +167,6 @@ const insertarProducto = async (req, res) => {
 
     let text = req.body.str_producto_nombre;
     let url_product = text.toLowerCase().replace(/\s+/g, '-');
-    //console.log(url_product);
     req.body.str_producto_url = url_product;
 
     console.log(req.body.str_producto_url)
@@ -201,7 +185,6 @@ const insertarProducto = async (req, res) => {
 
         });
 
-        //console.log('producto ', producto);
         res.json({
             status: 200,
             message: 'Producto insertado exitosamente',
@@ -212,15 +195,7 @@ const insertarProducto = async (req, res) => {
 };
 
 const actualizarProducto = async (req, res) => {
-
-    
-
     const { id } = req.params;
-    console.log(id);
-    console.log(req.body)
-
-    
-
     const {
         str_producto_codigo,
         str_producto_nombre,
@@ -285,12 +260,7 @@ const actualizarProducto = async (req, res) => {
 
 };
 
-
-//crear metodo para actualizar el producto
-
 const eliminarProducto = async (req, res) => {
-
-    console.log("Ingreso a eliminar producto");
     const { id } = req.params;
     console.log(id);
     try {
