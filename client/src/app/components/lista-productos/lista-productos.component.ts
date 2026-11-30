@@ -7,21 +7,27 @@ import { productosModel } from 'src/app/core/models/productos';
 import Swal from 'sweetalert2';
 import { ProductosService } from 'src/app/core/services/productos.service';
 import { Router } from '@angular/router';
+import { ThemeService } from 'src/app/core/services/theme.service';
 
 @Component({
   providers: [DatePipe],
   selector: 'app-lista-productos',
+  host: { '[class.dark-mode]': 'darkMode' },
   templateUrl: './lista-productos.component.html',
   styleUrls: ['./lista-productos.component.css']
 })
 export class ListaProductosComponent implements OnInit {
 
-  private destroy$ = new Subject<any>();
+  readonly pageSize = 20;
+  products: productosModel['body'] = [];
+  currentPage = 1;
+  searchTerm = '';
+  private destroy$ = new Subject<void>();
   title = 'app';
   Layouts = Layouts;
-  layout: Layouts = Layouts.simple
-
-  showLoading: boolean = true
+  layout: Layouts = Layouts.simple;
+  showLoading = true;
+  darkMode: boolean;
 
   //Establecemos los elementos "formulario" y "title" a los que les
     //designaremos sus respectivos tipos
@@ -36,63 +42,75 @@ export class ListaProductosComponent implements OnInit {
     special: true //true permite visualiza el modal
   }
 
-  isData: boolean = false;
-  isLoading: boolean = true;
+  isData = false;
+  isLoading = true;
   mapFiltersToRequest: any = {};
   
 
   constructor(
     public srvProductos: ProductosService,
     public srvModal : ModalService,
-    private router: Router
+    private router: Router,
+    private theme: ThemeService
 
-  ) { }
+  ) {
+    this.darkMode = this.theme.isDarkMode;
+  }
+
+  toggleTheme(): void {
+    this.darkMode = this.theme.toggle();
+  }
+
+  goToBilling(): void {
+    this.router.navigate(['/facturar']);
+  }
 
   ngOnInit(): void {
-    //console.log('ngOnInit');
-    setTimeout(() => {
-      this.isLoading = false;
-      Swal.close();
-    }, 1500);
     this.getProductos();
+  }
+
+  get productsOnPage(): productosModel['body'] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.products.slice(start, start + this.pageSize);
+  }
+
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.products.length / this.pageSize));
+  }
+
+  get firstVisibleProduct(): number {
+    return this.products.length ? (this.currentPage - 1) * this.pageSize + 1 : 0;
+  }
+
+  get lastVisibleProduct(): number {
+    return Math.min(this.currentPage * this.pageSize, this.products.length);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+    }
   }
 
   //Funcion para obtener los productos
   getProductos() {
     this.mapFiltersToRequest = { route: 2 };
-    console.log('getProductos en app.component.ts');
-    Swal.fire({
-      title: 'Cargando Productos...',
-      didOpen: () => {
-        Swal.showLoading()
-      }
-    });
+    this.isLoading = true;
     this.srvProductos.getProductos(this.mapFiltersToRequest)
     .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (data: productosModel) => {
-        //console.log('data.body', data.body);
-        if(data.body){
-          this.isData = true;
-          console.log('Obteniendo productos de la base de datos', data);
-          this.srvProductos.datosProductos = data.body;
-        }
-        
-      /*next: (dataProductos: any) => {
-        console.log('data.body', dataProductos);
-        if(dataProductos.data){
-          this.isData = true;
-          console.log('Obteniendo productos de la base de datos', dataProductos);
-          this.srvProductos.datosProductos = dataProductos.data;
-        }*/
-
-        
+        this.products = data.body ?? [];
+        this.srvProductos.datosProductos = this.products;
+        this.isData = this.products.length > 0;
+        this.isLoading = false;
+        this.currentPage = 1;
+        this.searchTerm = '';
       },
       error: (err) => {
         console.log("Error al obtener los productos", err);
-      },
-      complete: () => {
-        Swal.close();
+        this.isData = false;
+        this.isLoading = false;
       }
     });
   }
@@ -179,10 +197,13 @@ export class ListaProductosComponent implements OnInit {
     });
   }
 
-  getFindProducts(e: any) {
-    
-    let data = document.getElementById('search-input') as any;
-    console.log(data.value);
+  getFindProducts(): void {
+    const term = this.searchTerm.trim();
+    if (!term) {
+      this.getProductos();
+      return;
+    }
+
     Swal.fire({
       title: 'Buscando',
       didOpen: () => {
@@ -190,14 +211,14 @@ export class ListaProductosComponent implements OnInit {
       }
     });
     this.srvProductos
-    .getFindProductos(data.value)
+    .getFindProductos(term)
     .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (data: productosModel) => {
-        if (data.body) {
-          console.log(data.body)
-          this.srvProductos.datosProductos = data.body;
-        }
+        this.products = data.body ?? [];
+        this.srvProductos.datosProductos = this.products;
+        this.isData = this.products.length > 0;
+        this.currentPage = 1;
       },
       error: (err) => {
         console.log("Error al obtener los productos", err);
@@ -212,7 +233,7 @@ export class ListaProductosComponent implements OnInit {
   }
 
     ngOnDestroy(): void { //Sino se destruye re realiza varias peticiones
-      this.destroy$.next({});
+      this.destroy$.next();
       this.destroy$.complete();
     }
 

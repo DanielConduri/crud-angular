@@ -11,6 +11,8 @@ import config from 'config/config';
 import { PermisoGuard } from './core/guards/permiso.guard';
 import { HomeComponent } from './pages/home/home.component';
 import { ListaProductosComponent } from './components/lista-productos/lista-productos.component';
+import { FacturacionComponent } from './components/facturacion/facturacion.component';
+import { HistorialFacturasComponent } from './components/historial-facturas/historial-facturas.component';
 import { AdminModule } from './pages/admin/admin.module';
 
 import { ProductosModule } from './pages/productos/productos.module';
@@ -19,9 +21,12 @@ import { DescripcionModule } from './pages/descripcion/descripcion.module';
 import { DescripcionComponent } from './pages/descripcion/descripcion.component';
 import { CarouselComponent } from './components/carousel/carousel.component';
 const routes: Routes = [
+  { path: '', redirectTo: '/facturar', pathMatch: 'full' },
   // { path: '', redirectTo: '/productos', pathMatch: 'full'},
   // { path: '', redirectTo: '/productos', pathMatch: 'full'},
-  { path: 'productos2', component: ListaProductosComponent},
+  { path: 'lista-productos', component: ListaProductosComponent},
+  { path: 'facturar', component: FacturacionComponent},
+  { path: 'facturas', component: HistorialFacturasComponent},
   { path: 'carousel', component: CarouselComponent},
   {
     path: config.URL_BASE_PATH,

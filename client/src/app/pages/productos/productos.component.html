@@ -1,291 +1,146 @@
-<div class="progress-bar"></div>
+<div class="progress-bar" aria-hidden="true"></div>
+<div class="catalog-shell" [class.dark-mode]="darkMode">
 <app-header></app-header>
 
-<div class="overlay" id="overlay"></div>
-
-
-
-<!-- <div class="search-content">
-  <app-search></app-search>
-</div> -->
-
-<!-- <div class="container">
-  <h1>{{title}}</h1>
-
-  <div class="search-bar">
-    <input type="text" 
-    class="search" 
-    placeholder="¡Comienza a buscar tu plato favorito!" 
-    (keyup)="onSearch($event)"
-    >
-  </div>
-</div> -->
-
-
-
-<div class="pAside-body">
-  <section>
-    <!-- <h1>Productos en Stock</h1> -->
-    <div class="card-container">
-      <!-- <div class="card">
-        <h2>Fuji</h2>
-        <img
-          src="https://images.unsplash.com/photo-1595675024853-0f3ec9098ac7?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3DD"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-
-      <div class="card">
-        <h2>Sunrise</h2>
-        <img
-          src="https://images.unsplash.com/photo-1605379399843-5870eea9b74e?q=80&w=1498&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Lake</h2>
-        <img
-          src="https://images.unsplash.com/photo-1455894127589-22f75500213a?q=80&w=1387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Flowers</h2>
-        <img
-          src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Snow</h2>
-        <img
-          src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Sunset</h2>
-        <img
-          src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Autumn</h2>
-        <img
-          src="https://images.unsplash.com/photo-1536724609414-5f000e9a2745?q=80&w=1528&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Stars</h2>
-        <img
-          src="https://images.unsplash.com/photo-1483817101829-339b08e8d83f?q=80&w=1404&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Van</h2>
-        <img
-          src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Cat</h2>
-        <img
-          src="https://images.unsplash.com/photo-1607705703571-c5a8695f18f6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div>
-      <div class="card">
-        <h2>Lavender</h2>
-        <img
-          src="https://images.unsplash.com/photo-1599507593499-a3f7d7d97667?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="img" />
-        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Augue interdum at erat cursus quis; scelerisque feugiat.
-        </p>
-      </div> -->
-
-      <div (click)="onClickItem(producto.str_producto_nombre, producto.str_producto_codigo)" class="card"
-        *ngFor="let producto of srvProductos.datosProductos, let i = index">
-        <div class="products-info" *ngIf="producto.str_producto_estado === 'ACTIVO'">
-          <img src="{{producto.json_producto_imagenes.imagenes[0]}}" alt="img">
-          <h2>{{producto.str_producto_nombre}}</h2>
-          <div class="container-details">
-            <p class="">
-              <!-- Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem necessitatibus.
-                -->
-              {{ producto.str_producto_descripcion | slice:0:100}}
-            </p>
-            <!-- <p class="description">
-              Procesador: Intel Core i7-12700H
-              Memoria RAM: 8GB
-              Almacenamiento: 1TB SSD
-              Pantalla: 16"
-            </p> -->
-
-            <!-- <span>
-              Procesador: Intel Core i7-1215U 
-              Memoria RAM: 8GB 
-              Almacenamiento: 512GB 
-              Pantalla: 15.6"
-    
-            </span> <br> -->
-            <div class="price-button-container">
-              <h2 class="precio">${{producto.int_producto_precio}}</h2>
-              <button class="btn-add">COMPRAR</button>
-            </div>
-             </div>
-        </div>
-      </div>
-
-    </div>
-
-
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-column">
-          <!-- <div class="col-xl-4 col-md-4 mb-30"> -->
-          <!-- <div class="single-cta"> -->
-          <!-- <i class="fas fa-map-marker-alt"></i> -->
-          <!-- <div class="cta-text"> -->
-          <h4>Dirección</h4>
-          <p>Juan de Machado & Jose A Lequerica. Riobamba - Ecuador</p>
-          <!-- <span>Juan de Machado & Jose A Lequerica. Riobamba - Ecuador</span> -->
-          <!-- </div> -->
-          <!-- </div> -->
-        </div>
-
-        <div class="footer-column">
-          <h4></h4>
-          <br>
-          <ul>
-            <li><a href="#">Inicio</a></li>
-            <li><a href="#">Servicios</a></li>
-            <li><a href="#">Contacto</a></li>
-          </ul>
-        </div>
-        <!-- <div class="col-xl-4 col-md-4 mb-30">
-          <div class="single-cta">
-            <i class="fas fa-map-marker-alt"></i>
-            <div class="cta-text">
-              <h4>Contacto</h4>
-              <span>+593 968857043</span>
-            </div>
-          </div>
-        </div> -->
-        <!-- <div class="col-xl-4 col-md-4 mb-30">
-          <div class="single-cta">
-            <i class="fas fa-map-marker-altn"></i>
-            <div class="cta-text">
-              <h4>Email</h4>
-              <span>tecno.daniel.97@gmail.com</span>
-            </div>
-          </div>
-        </div> -->
-
-        <div class="footer-column">
-          <h4>Contacto</h4>
-          <p>Teléfono: +593 968857043</p>
-          <p>Email: tecno.daniel.97&#64;gmail.com</p>
-        </div>
-        <img src="../../../assets/img/tecno-daniel.jpg" alt="img" style="width: 90px; ">
-
-        <!-- <div class="footer-column">
-        <h4>Redes Sociales</h4>
-        <a href="#">Facebook</a>
-        <a href="#">Twitter</a>
-        <a href="#">Instagram</a>
-    </div> -->
-      </div>
-
-      <!-- En tu archivo .html -->
-      <div class="icono-flotante">
-        <a href="https://wa.me/593968857043" target="_blank" rel="noopener noreferrer">
-          <img
-            src="https://i.postimg.cc/x8HsFDkb/vecteezy-whatsapp-logo-png-whatsapp-icon-png-whatsapp-transparent-18930748.png"
-            alt="">
-        </a>
-        <!-- <img src="https://static.vecteezy.com/system/resources/previews/018/930/564/original/whatsapp-logo-whatsapp-icon-whatsapp-transparent-free-png.png" alt="" > -->
-
-      </div>
-
-
-
-      <!-- </div> -->
-
-      <div class="copyright-text">
-        <p>Copyright &copy; 2025. Tecno Daniel S.A. Todos los derechos reservados <br>
-          <br>
-          Este sitio web está en desarrollo
-        </p>
-      </div>
-
-
-    </footer>
-    <!-- FIN FOOTER -->
-
-  </section>
-
+<div class="catalog-toolbar">
+  <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-pressed]="darkMode">
+    <span aria-hidden="true">{{ darkMode ? '☀' : '☾' }}</span>
+    {{ darkMode ? 'Modo claro' : 'Modo oscuro' }}
+  </button>
 </div>
 
+<main class="catalog-page">
+  <section class="catalog-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">TECNO DANIEL · TECNOLOGÍA PARA TODOS</p>
+      <h1>Encuentra tu próximo equipo</h1>
+      <p class="hero-description">
+        Explora nuestro catálogo de tecnología, accesorios y equipos seleccionados para ti.
+      </p>
+      <div class="hero-note">
+        <span class="hero-note-icon" aria-hidden="true">✓</span>
+        Atención personalizada en Riobamba
+      </div>
+    </div>
+    <div class="hero-decoration" aria-hidden="true">
+      <span class="decoration-orbit orbit-one"></span>
+      <span class="decoration-orbit orbit-two"></span>
+      <span class="decoration-chip">TECNOLOGÍA<br>QUE TE MUEVE</span>
+    </div>
+  </section>
 
+  <section class="product-section" aria-labelledby="products-heading">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">CATÁLOGO</p>
+        <h2 id="products-heading">Productos destacados</h2>
+      </div>
+      <span class="product-count">{{ activeProducts.length }} productos disponibles</span>
+    </div>
 
+    <div class="catalog-message" *ngIf="isLoading" role="status">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      Cargando productos...
+    </div>
+    <div class="catalog-message error-message" *ngIf="!isLoading && loadError" role="alert">
+      No pudimos cargar los productos. Intenta nuevamente más tarde.
+    </div>
+    <div class="catalog-message" *ngIf="!isLoading && !loadError && activeProducts.length === 0">
+      No hay productos disponibles por el momento.
+    </div>
 
+    <div class="product-grid" *ngIf="!isLoading && activeProducts.length > 0">
+      <a
+        class="product-card"
+        *ngFor="let producto of paginatedProducts"
+        [routerLink]="['/descripcion', slugify(producto.str_producto_nombre)]"
+        [queryParams]="{ code: producto.str_producto_codigo }"
+        [attr.aria-label]="'Ver ' + producto.str_producto_nombre"
+      >
+        <div class="product-image">
+          <img
+            *ngIf="producto.json_producto_imagenes?.imagenes?.[0] as imageUrl"
+            [src]="imageUrl"
+            [alt]="producto.str_producto_nombre"
+            loading="lazy"
+          >
+          <div
+            class="image-placeholder"
+            *ngIf="!producto.json_producto_imagenes?.imagenes?.[0]"
+            aria-label="Imagen no disponible"
+          >
+            <span aria-hidden="true">TD</span>
+          </div>
+          <span class="product-tag">Disponible</span>
+        </div>
+        <div class="product-copy">
+          <p class="product-brand">{{ producto.str_producto_marca || 'TECNO DANIEL' }}</p>
+          <h3>{{ producto.str_producto_nombre }}</h3>
+          <p class="product-description">
+            {{ producto.str_producto_descripcion | slice:0:100 }}<span
+              *ngIf="(producto.str_producto_descripcion?.length ?? 0) > 100"
+            >…</span>
+          </p>
+          <div class="product-card-footer">
+            <span class="product-price">${{ producto.int_producto_precio }}</span>
+            <span class="product-link">Ver producto <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+    </div>
 
+    <div class="pagination-bar" *ngIf="!isLoading && activeProducts.length > 0">
+      <p aria-live="polite">
+        Mostrando <strong>{{ firstVisibleProduct }}–{{ lastVisibleProduct }}</strong>
+        de <strong>{{ activeProducts.length }}</strong> productos
+      </p>
+      <nav class="pagination-controls" aria-label="Paginación del catálogo">
+        <button
+          type="button"
+          aria-label="Página anterior"
+          [disabled]="currentPage === 1"
+          (click)="goToPage(currentPage - 1)"
+        >←</button>
+        <span>Página <strong>{{ currentPage }}</strong> de {{ totalPages }}</span>
+        <button
+          type="button"
+          aria-label="Página siguiente"
+          [disabled]="currentPage === totalPages"
+          (click)="goToPage(currentPage + 1)"
+        >→</button>
+      </nav>
+    </div>
+  </section>
+</main>
 
-<!-- <div class="wrapper">
-    <h1>Flexbox</h1>
-  <ul class="flex cards">
-    <li><h2>Card 1</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 2</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 3</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 4</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 5</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    
-  </ul>
-  
-    <h1>CSS Grid Layout</h1>
-  <ul class="grid cards">
-    <li><h2>Card 1</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 2</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 3</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 4</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    <li><h2>Card 5</h2>
-      <p>Posuere varius ullamcorper ipsum adipiscing dignissim ipsum adipiscing a a quisque malesuada quam purus venenatis sagittis fermentum parturient curabitur montes a metus.
-      </p></li>
-    
-  </ul>
-  </div> -->
+<footer class="store-footer">
+  <div class="footer-content">
+    <div>
+      <p class="footer-brand">TECNO DANIEL</p>
+      <p>Tu próximo equipo está más cerca.</p>
+    </div>
+    <div>
+      <p class="footer-label">VISÍTANOS</p>
+      <p>Juan de Machado &amp; José A. Lequerica<br>Riobamba, Ecuador</p>
+    </div>
+    <div>
+      <p class="footer-label">CONTACTO</p>
+      <p>+593 968 857 043<br>tecno.daniel.97&#64;gmail.com</p>
+    </div>
+  </div>
+  <p class="copyright-text">© 2025 Tecno Daniel S.A. Todos los derechos reservados.</p>
+</footer>
+
+<a
+  class="whatsapp-float"
+  href="https://wa.me/593968857043"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contáctanos por WhatsApp"
+>
+  <img
+    src="https://i.postimg.cc/x8HsFDkb/vecteezy-whatsapp-logo-png-whatsapp-icon-png-whatsapp-transparent-18930748.png"
+    alt=""
+  >
+</a>
+</div>

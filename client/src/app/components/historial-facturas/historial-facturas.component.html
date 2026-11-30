@@ -1,0 +1,91 @@
+<main class="invoice-history-page" [class.dark-mode]="darkMode">
+  <header class="history-header">
+    <div>
+      <p class="history-kicker">TECNO DANIEL · VENTAS</p>
+      <h1>Historial de facturas</h1>
+      <p class="history-subtitle">Consulta los comprobantes registrados y el detalle de sus productos.</p>
+    </div>
+    <div class="history-actions">
+      <button class="history-button" type="button" (click)="goToBilling()">← Nueva factura</button>
+      <button class="history-button theme-button" type="button" (click)="toggleTheme()" [attr.aria-pressed]="darkMode">
+        <span aria-hidden="true">{{ darkMode ? '☀' : '☾' }}</span>
+        {{ darkMode ? 'Modo claro' : 'Modo oscuro' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="history-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</div>
+  <div class="history-loading" *ngIf="isLoading" role="status">Cargando facturas…</div>
+
+  <section class="history-list" *ngIf="!isLoading && !errorMessage && invoices.length > 0" aria-label="Facturas registradas">
+    <article class="invoice-card" *ngFor="let invoice of invoices">
+      <div class="invoice-summary">
+        <div class="invoice-identity">
+          <span class="invoice-number">Factura #{{ invoice.int_factura_id }}</span>
+          <span class="invoice-date">{{ invoice.dt_fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <div class="invoice-customer">
+          <span class="summary-label">Cliente</span>
+          <strong>{{ invoice.str_factura_cliente }}</strong>
+        </div>
+        <div class="invoice-product-count">
+          <span class="summary-label">Productos</span>
+          <strong>{{ invoice.items.length }}</strong>
+        </div>
+        <div class="invoice-amount">
+          <span class="summary-label">Total</span>
+          <strong>${{ invoice.dec_factura_total }}</strong>
+        </div>
+        <button
+          class="details-button"
+          type="button"
+          [attr.aria-expanded]="expandedInvoiceId === invoice.int_factura_id"
+          (click)="toggleDetails(invoice.int_factura_id)"
+        >
+          {{ expandedInvoiceId === invoice.int_factura_id ? 'Ocultar detalle' : 'Ver detalle' }}
+        </button>
+      </div>
+
+      <div class="invoice-details" *ngIf="expandedInvoiceId === invoice.int_factura_id">
+        <div class="detail-row detail-heading">
+          <span>Producto</span>
+          <span>Código</span>
+          <span>Cantidad</span>
+          <span>Precio unitario</span>
+          <span>Subtotal</span>
+        </div>
+        <div class="detail-row" *ngFor="let item of invoice.items">
+          <span class="detail-product">{{ item.str_producto_nombre }}</span>
+          <span>{{ item.str_producto_codigo }}</span>
+          <span>{{ item.int_cantidad }}</span>
+          <span>${{ item.dec_precio_unitario }}</span>
+          <span>${{ item.dec_subtotal }}</span>
+        </div>
+        <div class="detail-total">
+          <span>Subtotal de la factura</span>
+          <strong>${{ invoice.dec_factura_subtotal }}</strong>
+        </div>
+        <p class="internal-note">Comprobante interno de venta; no es una factura electrónica autorizada por el SRI.</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="history-empty" *ngIf="!isLoading && !errorMessage && invoices.length === 0">
+    <span aria-hidden="true">▤</span>
+    <h2>Aún no hay facturas</h2>
+    <p>Las facturas registradas aparecerán aquí.</p>
+    <button class="details-button" type="button" (click)="goToBilling()">Crear primera factura</button>
+  </div>
+
+  <footer class="history-pagination" *ngIf="!isLoading && total > 0">
+    <p>
+      Mostrando <strong>{{ (page - 1) * pageSize + 1 }}–{{ (page - 1) * pageSize + invoices.length }}</strong>
+      de <strong>{{ total }}</strong> facturas
+    </p>
+    <nav aria-label="Paginación del historial de facturas">
+      <button type="button" [disabled]="page <= 1" (click)="goToPage(page - 1)">← Anterior</button>
+      <span>Página <strong>{{ page }}</strong> de {{ totalPages }}</span>
+      <button type="button" [disabled]="page >= totalPages" (click)="goToPage(page + 1)">Siguiente →</button>
+    </nav>
+  </footer>
+</main>

@@ -7,7 +7,10 @@ import { cargaLoading,
   productosModel, 
   dataProductos , 
   addProductosData,
-  ProductosShowModel 
+  ProductosShowModel,
+  createInvoiceRequest,
+  invoiceResponse,
+  invoiceHistoryResponse
   } from '../models/productos';
 
 const isCarga: {
@@ -25,6 +28,7 @@ export class ProductosService {
 
   private URL_API_PRODUCTOS: string = config.URL_API_BASE + 'productos';
   private URL_API_FILTRADO: string = config.URL_API_BASE + 'filtrado';
+  private URL_API_FACTURAS: string = config.URL_API_BASE + 'facturas';
   datosProductos!: dataProductos[];
   dataProduct!: dataProductos[];
   //datosProductos!: productosModel[];
@@ -85,6 +89,24 @@ export class ProductosService {
         withCredentials: true,
       }
     )
+  }
+
+  createInvoice(data: createInvoiceRequest) {
+    return this.http.post<invoiceResponse>(
+      this.URL_API_FACTURAS,
+      data,
+      { withCredentials: true }
+    );
+  }
+
+  getInvoices(page = 1, limit = 20) {
+    const params = new HttpParams()
+      .set('page', page)
+      .set('limit', limit);
+    return this.http.get<invoiceHistoryResponse>(
+      this.URL_API_FACTURAS,
+      { params, withCredentials: true }
+    );
   }
   
   putProductoById(idProducto: number, dataProducto: addProductosData) {

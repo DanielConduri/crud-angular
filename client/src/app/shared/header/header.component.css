@@ -86,6 +86,17 @@
 
   }
 
+:host-context(.dark-mode) header,
+:host-context(.dark-mode) .header-container,
+:host-context(.dark-mode) .title h1 {
+  color: #e4ebf5;
+  background-color: #101722;
+}
+
+:host-context(.dark-mode) .line {
+  background: #334154;
+}
+
   /*app-menu {
     flex-grow: 1;
     display: flex;

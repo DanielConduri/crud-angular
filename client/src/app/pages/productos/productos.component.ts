@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import Swal from 'sweetalert2';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { dataProductos, productosModel } from 'src/app/core/models/productos';
 import { ProductosService } from 'src/app/core/services/productos.service';
+import { ThemeService } from 'src/app/core/services/theme.service';
 import { Subject, takeUntil } from 'rxjs';
 import { Router } from '@angular/router';
 
@@ -12,168 +12,121 @@ import { Router } from '@angular/router';
   templateUrl: './productos.component.html',
   styleUrls: ['./productos.component.css']
 })
-export class ProductosComponent implements OnInit {
+export class ProductosComponent implements OnInit, OnDestroy {
 
-  title = 'Comidas Geniales';
-  searchTerm$ = new Subject<string>();
-
-  private listDeliciousDishes = [
-    'Ceviche',
-    'Arepa',
-    'Empanadas',
-    'Asado',
-    'Pizzas',
-    'Hamburguesas',
-    'Pollo a la Brasa',
-    'Pasta 4 Quesos',
-    'Lomo Saltado',
-    'Pastel',
-    'Arroz Chaufa',
-  ];
-  
-  //listFiltered = [''];
-  listFiltered!: dataProductos[];
-
-
-  private destroy$ = new Subject<any>();
+  readonly pageSize = 12;
+  products: dataProductos[] = [];
+  filteredProducts: dataProductos[] | null = null;
+  currentPage = 1;
+  isLoading = true;
+  loadError = false;
+  darkMode: boolean;
+  private destroy$ = new Subject<void>();
 
   constructor(
-    public srvProductos: ProductosService,
-    private router: Router
-  ) { }
-  isData: boolean = false;
-  isLoading: boolean = true;
-  mapFiltersToRequest: any = {};
+    private srvProductos: ProductosService,
+    private router: Router,
+    private theme: ThemeService
+  ) {
+    this.darkMode = this.theme.isDarkMode;
+  }
+
+  toggleTheme(): void {
+    this.darkMode = this.theme.toggle();
+  }
 
   ngOnInit(): void {
-    //this.filterList();
-    setTimeout(() => {
-      this.isLoading = false;
-      Swal.close();
-    }, 15.0009);
     this.getProducts();
   }
-  
-  
-  
+
+  get activeProducts(): dataProductos[] {
+    return (this.filteredProducts ?? this.products)
+      .filter(product => product.str_producto_estado === 'ACTIVO');
+  }
+
+  get paginatedProducts(): dataProductos[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.activeProducts.slice(start, start + this.pageSize);
+  }
+
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.activeProducts.length / this.pageSize));
+  }
+
+  get firstVisibleProduct(): number {
+    return this.activeProducts.length ? (this.currentPage - 1) * this.pageSize + 1 : 0;
+  }
+
+  get lastVisibleProduct(): number {
+    return Math.min(this.currentPage * this.pageSize, this.activeProducts.length);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+    }
+  }
+
   onClickItem(productName: string, productCode: string) {
     const slug = this.slugify(productName);
-    //console.log('slug', slug)
-
-    //productName = slug;
-
-    //[routerLink] = "['/tipo-contratacion', producto.str_producto_codigo]"
-    this.router.navigate(['/descripcion', slug], { queryParams: { code: productCode}})
-    
-    //alert(codigo)
+    this.router.navigate(['/descripcion', slug], { queryParams: { code: productCode } });
   }
 
   slugify(text: string): string {
     return text
-      .toLowerCase() // convertir a minúsculas
-      .replace(/ /g, '-') // reemplazar espacios por guiones
-      .replace(/[^\w-]+/g, ''); // eliminar caracteres no válidos
+      .toLowerCase()
+      .replace(/ /g, '-')
+      .replace(/[^\w-]+/g, '');
   }
 
-  
-  onSearch(e: any) {
-    //const target = event.target as HTMLInputElement;
-    length = e.target.value.length;
-    if (length > 2) {
-      const value = e.target.value;
-      console.log('Valor del input:', value);
+  onSearch(event: Event): void {
+    const value = (event.target as HTMLInputElement).value.trim();
+    this.currentPage = 1;
 
-      
-      this.srvProductos
-      .getFindProductos(value)
+    if (value.length < 3) {
+      this.filteredProducts = null;
+      return;
+    }
+
+    this.srvProductos.getFindProductos(value)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: productosModel) => {
-          if (data.body) {
-            //console.log(data.body)
-            this.listFiltered = data.body;
-            console.log('listFiltered', this.listFiltered)
-            this.srvProductos.datosProductos = data.body;
-          }
+          this.filteredProducts = data.body ?? [];
         },
         error: (err) => {
-          console.log("Error al obtener los productos", err);
-        },
-        complete: () => {
-          Swal.close();
+          console.error('Error al buscar productos', err);
         }
-      })
-  
-     }
-
-
-     
-    // setTimeout(() => {
-    //   if (target) {
-    //     const value = target.value;
-    //     console.log('Valor del input:', value);
-    //    }
-    // }, 1000); // 3000 milisegundos = 3 segundos
-    
-
-    // this.srvProductos.getFindProductos(target.value).pipe(
-    //   debounceTime(300), // Para evitar llamadas excesivas mientras se escribe
-    //   switchMap(() => this.srvProductos.getFindProductos(target.value)))
-    //   .subscribe({
-    //     next: (data: productosModel) => {
-    //       if (data.body) {
-    //         console.log(data.body)
-    //         this.srvProductos.datosProductos = data.body;
-    //       }
-    //     },
-    //     error: (err) => {
-    //       console.log("Error al obtener los productos", err);
-    //     },
-    //     complete: () => {
-    //       Swal.close();
-    //     }
-    //   })
-      
-
-
-      
-    }
- 
-
-  // filterList(): void {
-  //   this.searchTerm$.subscribe(term => {
-  //     this.listFiltered = this.listDeliciousDishes
-  //       .filter(item => item.toLowerCase().indexOf(term.toLowerCase()) >= 0);
-  //   });
-  // }
-
-  getProducts() {
-    this.mapFiltersToRequest = { route: 1 };
-    this.srvProductos.getProductos(this.mapFiltersToRequest)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe({
-      next: (data: productosModel) => {
-        if(data.body) {
-          this.isData = true;
-          this.srvProductos.datosProductos = data.body;
-          //console.log(data)
-        }
-      },
-      error: (err) => {
-        console.log("Error al obtener los productos", err);
-      },
-      complete: () => {
-        Swal.close();
-      }
-    })
+      });
   }
 
-  redirectToWhatsApp() {
-    console.log('ingreso a redirect')
-    const phoneNumber = "593968857043"; // Reemplaza con el número de teléfono
-    const message = "Hola me gustaría más información"; // Reemplaza con el mensaje deseado
+  getProducts(): void {
+    this.srvProductos.getProductos({ route: 1 })
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: productosModel) => {
+          this.products = data.body ?? [];
+          this.currentPage = 1;
+          this.isLoading = false;
+          this.loadError = false;
+        },
+        error: (err) => {
+          console.error('Error al obtener los productos', err);
+          this.isLoading = false;
+          this.loadError = true;
+        }
+      });
+  }
+
+  redirectToWhatsApp(): void {
+    const phoneNumber = '593968857043';
+    const message = 'Hola me gustaría más información';
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 }

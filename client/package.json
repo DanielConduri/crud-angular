@@ -42,5 +42,8 @@
   },
    "overrides": {
     "@types/node": "20.17.57"
+  },
+  "resolutions": {
+    "@types/node": "20.17.57"
   }
 }

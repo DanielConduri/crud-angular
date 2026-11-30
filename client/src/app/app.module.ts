@@ -21,6 +21,8 @@ import { LoginComponent } from './components/login/login.component';
 import { AgregarInformacionComponent } from './components/agregar-informacion/agregar-informacion.component';
 import { CarouselComponent } from './components/carousel/carousel.component';
 import { DescripcionComponent } from './pages/descripcion/descripcion.component';
+import { FacturacionComponent } from './components/facturacion/facturacion.component';
+import { HistorialFacturasComponent } from './components/historial-facturas/historial-facturas.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MatButton, MatButtonModule } from '@angular/material/button'; // Botones
@@ -36,7 +38,9 @@ import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar'; // Bar
     LoginComponent,
     AgregarInformacionComponent,
     CarouselComponent,
-    DescripcionComponent
+    DescripcionComponent,
+    FacturacionComponent,
+    HistorialFacturasComponent
   ],
 
   imports: [

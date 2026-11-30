@@ -1,0 +1,157 @@
+<main class="billing-page" [class.dark-mode]="darkMode">
+  <header class="billing-header">
+    <div>
+      <p class="billing-kicker">TECNO DANIEL · VENTAS</p>
+      <h1>Facturación</h1>
+      <p class="billing-subtitle">Registra la venta y actualiza el inventario en una sola operación.</p>
+    </div>
+    <div class="header-actions">
+      <button class="secondary-button" type="button" (click)="goBack()">← Inventario</button>
+      <button class="secondary-button" type="button" routerLink="/facturas">Ver facturas</button>
+      <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-pressed]="darkMode">
+        <span aria-hidden="true">{{ darkMode ? '☀' : '☾' }}</span>
+        {{ darkMode ? 'Modo claro' : 'Modo oscuro' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="notice notice-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</div>
+  <div class="notice notice-success" *ngIf="successMessage && !receipt" role="status">{{ successMessage }}</div>
+
+  <section class="receipt-panel" *ngIf="receipt" aria-labelledby="receipt-heading">
+    <div class="receipt-heading">
+      <div>
+        <p class="billing-kicker">VENTA REGISTRADA</p>
+        <h2 id="receipt-heading">Comprobante #{{ receipt.int_factura_id }}</h2>
+        <p>{{ receipt.str_factura_cliente }} · {{ receipt.dt_fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+      <button type="button" class="secondary-button print-button" (click)="printReceipt()">Imprimir</button>
+    </div>
+    <div class="receipt-lines">
+      <div class="receipt-line receipt-line-heading">
+        <span>Producto</span><span>Cant.</span><span>Precio</span><span>Subtotal</span>
+      </div>
+      <div class="receipt-line" *ngFor="let item of receipt.items">
+        <span>{{ item.str_producto_nombre }}</span>
+        <span>{{ item.int_cantidad }}</span>
+        <span>${{ item.dec_precio_unitario }}</span>
+        <span>${{ item.dec_subtotal }}</span>
+      </div>
+    </div>
+    <div class="receipt-total">
+      <span>Total</span>
+      <strong>${{ receipt.dec_factura_total }}</strong>
+    </div>
+    <p class="internal-note">Comprobante interno de venta; no es una factura electrónica autorizada por el SRI.</p>
+    <button class="primary-button new-invoice-button" type="button" (click)="startNewInvoice()">Crear otra factura</button>
+  </section>
+
+  <div class="billing-layout" *ngIf="!receipt">
+    <section class="products-panel" aria-labelledby="products-heading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="products-heading">Seleccionar productos</h2>
+          <p>Solo se muestran productos activos con existencias.</p>
+        </div>
+        <label class="search-control">
+          <span class="sr-only">Buscar producto</span>
+          <input [(ngModel)]="searchTerm" type="search" placeholder="Buscar producto…">
+        </label>
+      </div>
+
+      <div class="loading-state" *ngIf="isLoading" role="status">Cargando inventario…</div>
+      <div class="empty-state" *ngIf="!isLoading && availableProducts.length === 0">
+        <h3>No hay productos disponibles</h3>
+        <p>Prueba otra búsqueda o revisa las existencias del inventario.</p>
+      </div>
+
+      <div class="available-products" *ngIf="!isLoading && availableProducts.length > 0">
+        <article class="available-product" *ngFor="let product of availableProducts">
+          <div class="product-image">
+            <img
+              *ngIf="product.json_producto_imagenes?.imagenes?.[0] as imageUrl"
+              [src]="imageUrl"
+              [alt]="product.str_producto_nombre"
+              loading="lazy"
+            >
+            <span *ngIf="!product.json_producto_imagenes?.imagenes?.[0]" aria-hidden="true">TD</span>
+          </div>
+          <div class="product-details">
+            <h3>{{ product.str_producto_nombre }}</h3>
+            <p>{{ product.str_producto_codigo }} · {{ product.str_producto_marca }}</p>
+            <strong>${{ product.int_producto_precio }}</strong>
+            <small>{{ product.int_producto_cantidad }} disponibles</small>
+            <span
+                class="status-badge"
+                [class.is-active]="product.str_producto_estado === 'ACTIVO'"
+                [class.is-inactive]="product.str_producto_estado !== 'ACTIVO'"
+              >{{ product.str_producto_estado }}</span>
+          </div>
+          <button type="button" class="add-button" (click)="addToCart(product)" [attr.aria-label]="'Agregar ' + product.str_producto_nombre">
+            + <span>Agregar</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <aside class="cart-panel" aria-labelledby="cart-heading">
+      <div class="panel-heading cart-heading">
+        <div>
+          <h2 id="cart-heading">Nueva factura</h2>
+          <p>{{ cart.length }} {{ cart.length === 1 ? 'producto' : 'productos' }}</p>
+        </div>
+        <span class="cart-icon" aria-hidden="true">▤</span>
+      </div>
+
+      <label class="customer-field">
+        Cliente
+        <input [(ngModel)]="cliente" maxlength="200" placeholder="Consumidor final">
+      </label>
+
+      <div class="empty-cart" *ngIf="cart.length === 0">
+        Agrega productos para preparar la factura.
+      </div>
+
+      <div class="cart-items" *ngIf="cart.length > 0">
+        <article class="cart-item" *ngFor="let line of cart">
+          <div class="cart-item-info">
+            <h3>{{ line.producto.str_producto_nombre }}</h3>
+            <p>${{ line.producto.int_producto_precio }} por unidad</p>
+          </div>
+          <label class="quantity-control">
+            <span class="sr-only">Cantidad de {{ line.producto.str_producto_nombre }}</span>
+            <input
+              type="number"
+              min="1"
+              [max]="line.producto.int_producto_cantidad"
+              [value]="line.cantidad"
+              (change)="updateQuantity(line.producto.int_producto_id, $event)"
+            >
+          </label>
+          <strong class="line-total">${{ lineTotal(line.producto, line.cantidad) / 100 | number: '1.2-2' }}</strong>
+          <button
+            type="button"
+            class="remove-button"
+            (click)="removeFromCart(line.producto.int_producto_id)"
+            [attr.aria-label]="'Quitar ' + line.producto.str_producto_nombre"
+          >×</button>
+        </article>
+      </div>
+
+      <div class="cart-total">
+        <span>Total a pagar</span>
+        <strong>${{ total | number: '1.2-2' }}</strong>
+      </div>
+      <p class="inventory-note">Las existencias se descuentan al confirmar la factura.</p>
+      <button
+        class="primary-button"
+        type="button"
+        (click)="createInvoice()"
+        [disabled]="cart.length === 0 || isSubmitting || isLoading"
+      >
+        {{ isSubmitting ? 'Registrando…' : 'Confirmar factura' }}
+      </button>
+      <p class="internal-note">Comprobante interno; no es una factura electrónica autorizada por el SRI.</p>
+    </aside>
+  </div>
+</main>

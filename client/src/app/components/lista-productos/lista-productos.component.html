@@ -1,205 +1,146 @@
-
-<!-- <div class="btn-agg">
-  <app-button class="btn-agg-Users" [form]="'nuevoproducto'" [title]="'Agregar Producto'">
-
-  </app-button>
-</div> -->
-
-
-
-<div class="container-button-add">
-  <button
-    class="btn-primary-add"
-    type="submit"
-    (click)="addProduct('Nuevo Producto','nuevoProducto')"
-    [disabled]=""
-    >
-    REGISTRAR PRODUCTO
-  </button>
-</div>
-
-<!-- <div class="search-container">
-  <input
-    type="text"
-    placeholder="Buscar..."
-    class="search-input"
-  />
-  <button class="search-button">
-    🔍
-  </button>
-</div> -->
-
-<br>
-<div class="search-bar">
-  <input 
-  type="text" 
-  id="search-input" 
-  class="search-input2"
-  placeholder="Buscar producto"
-  required
-  >
-  <button class="search-button2" (click)="getFindProducts($event)">🔍</button>
-</div>
-<br>
-
-<div class="tabla-cuerpo">
-
-  <div class="containerNoData" *ngIf="!isData && !isLoading">
-    <div _ngcontent-lne-c77="" class="mx-auto" style="margin-top: 64px; margin-bottom: 64px;">
-      <svg _ngcontent-lne-c77="" xmlns="http://www.w3.org/2000/svg" height="32" width="32" viewBox="0 0 48 48">
-        <path _ngcontent-lne-c77=""
-          d="M38.7 40.85 26.65 28.8q-1.5 1.3-3.5 2.025-2 .725-4.25.725-5.4 0-9.15-3.75T6 18.75q0-5.3 3.75-9.05 3.75-3.75 9.1-3.75 5.3 0 9.025 3.75 3.725 3.75 3.725 9.05 0 2.15-.7 4.15-.7 2-2.1 3.75L40.95 38.7q.45.4.45 1.025 0 .625-.5 1.125-.45.45-1.1.45-.65 0-1.1-.45Zm-19.85-12.3q4.05 0 6.9-2.875Q28.6 22.8 28.6 18.75t-2.85-6.925Q22.9 8.95 18.85 8.95q-4.1 0-6.975 2.875T9 18.75q0 4.05 2.875 6.925t6.975 2.875Z">
-        </path>
-      </svg>
-      <h5 _ngcontent-lne-c77="" class="mt-2">Resultado sin datos</h5>
-      <h6 _ngcontent-lne-c77="">No se encontraron elementos para esta lista.</h6>
+<main class="inventory-page" [class.dark-mode]="darkMode">
+  <header class="inventory-heading">
+    <div>
+      <p class="heading-kicker">ADMINISTRACIÓN · TECNO DANIEL</p>
+      <h1>Inventario de productos</h1>
+      <p class="heading-description">Consulta, actualiza y administra los productos de tu catálogo.</p>
     </div>
-  </div>
+    <div class="heading-actions">
+      <button class="billing-action" type="button" (click)="goToBilling()">
+        Facturar productos
+      </button>
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-pressed]="darkMode"
+      >
+        <span aria-hidden="true">{{ darkMode ? '☀' : '☾' }}</span>
+        {{ darkMode ? 'Modo claro' : 'Modo oscuro' }}
+      </button>
+      <button
+        class="add-product-button"
+        type="button"
+        (click)="addProduct('Nuevo Producto', 'nuevoProducto')"
+      >
+        <span aria-hidden="true">+</span>
+        Registrar producto
+      </button>
+    </div>
+  </header>
 
+  <section class="inventory-panel" aria-label="Lista de productos">
+    <div class="table-toolbar">
+      <div>
+        <h2>Todos los productos</h2>
+        <p>Revisa existencias, estado y detalles del inventario.</p>
+      </div>
+      <div class="search-bar">
+        <label class="sr-only" for="search-input">Buscar producto</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          [(ngModel)]="searchTerm"
+          (keydown.enter)="getFindProducts()"
+          placeholder="Buscar por nombre, código o marca"
+        >
+        <button type="button" class="search-button" (click)="getFindProducts()" aria-label="Buscar">
+          <span aria-hidden="true">⌕</span>
+        </button>
+      </div>
+    </div>
 
-  <div class="tableBo" *ngIf="isData">
-    <table class="table table-striped tabla-estilos">
-      <thead>
-        <tr class="encabezado">
-          <th class="th-head">
-            <div class="d-flex">#</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Código</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Nombre</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Cantidad</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Marca</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Precio</div>
-          </th>
-          <!-- <th class="th-head">
-            <div class="d-flex">Proveedor</div>
-          </th> -->
-          <th class="th-head">
-            <div class="d-flex">Estado</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Fecha de ingreso</div>
-          </th>
-          <th class="th-head">
-            <div class="d-flex">Acciones</div>
-            
-          </th>
-        </tr>
-      </thead>
+    <div class="table-status" *ngIf="isLoading" role="status">Cargando productos…</div>
 
-      <tbody>
-        <tr class="pru" *ngFor="let producto of srvProductos.datosProductos, let i = index">
-          <td scope="row">{{i+1}}</td>
-          <td class="user">
-            <div class="content-td">
-              {{producto.str_producto_codigo}}
-            </div>
-          </td>
-          <td>
-            <div class="content-td">
-              {{producto.str_producto_nombre}}
-            </div>
-          </td>
-          <td>
-            <div class="content-td">
-              {{producto.int_producto_cantidad}}
-            </div>
-          </td>
-          <td>
-            <div class="content-td">
-              {{producto.str_producto_marca}}
-            </div>
-          </td>
-
-          <td>
-            <div class="content-td">
-              {{producto.int_producto_precio}}
-            </div>
-          </td>
-          <!-- <td>
-            <div class="content-td">
-              {{producto.str_producto_proveedor}}
-            </div>
-          </td> -->
-          <td *ngIf="producto.str_producto_estado === 'ACTIVO'">
-            <div class="estado">
-              <div class="activo">
-                {{producto.str_producto_estado}}
+    <div class="table-scroll" *ngIf="isData">
+      <table class="inventory-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Código</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Marca</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Fecha de ingreso</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let producto of productsOnPage; let i = index">
+            <td class="row-number">{{ firstVisibleProduct + i }}</td>
+            <td class="product-code">{{ producto.str_producto_codigo }}</td>
+            <td class="product-name">{{ producto.str_producto_nombre }}</td>
+            <td>{{ producto.int_producto_cantidad }}</td>
+            <td>{{ producto.str_producto_marca }}</td>
+            <td class="table-price">${{ producto.int_producto_precio }}</td>
+            <td>
+              <span
+                class="status-badge"
+                [class.is-active]="producto.str_producto_estado === 'ACTIVO'"
+                [class.is-inactive]="producto.str_producto_estado !== 'ACTIVO'"
+              >{{ producto.str_producto_estado }}</span>
+            </td>
+            <td>{{ producto.dt_fecha_creacion | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <div class="row-actions">
+                <button
+                  type="button"
+                  class="icon-action"
+                  aria-label="Agregar información adicional"
+                  title="Información adicional"
+                  (click)="ModifyBienById(producto.int_producto_id, 'Información Adicional', 'addInfoBien')"
+                ><i class="material-icons" aria-hidden="true">add_circle_outline</i></button>
+                <button
+                  type="button"
+                  class="icon-action"
+                  aria-label="Editar producto"
+                  title="Editar"
+                  (click)="updateProduct(producto.int_producto_id, 'Editar Producto', 'editarProducto')"
+                ><i class="material-icons" aria-hidden="true">edit</i></button>
+                <button
+                  type="button"
+                  class="icon-action"
+                  [class.restore-action]="producto.str_producto_estado !== 'ACTIVO'"
+                  [attr.aria-label]="producto.str_producto_estado === 'ACTIVO' ? 'Deshabilitar producto' : 'Reactivar producto'"
+                  [title]="producto.str_producto_estado === 'ACTIVO' ? 'Deshabilitar' : 'Reactivar'"
+                  (click)="deleteProduct(producto.int_producto_id)"
+                ><i class="material-icons" aria-hidden="true">{{ producto.str_producto_estado === 'ACTIVO' ? 'delete_outline' : 'restart_alt' }}</i></button>
               </div>
-            </div>
-          </td>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-          <td *ngIf="producto.str_producto_estado === 'INACTIVO'">
-            <div class="estado">
-              <div class="inactivo">
-                {{producto.str_producto_estado}}
-              </div>
-            </div>
-          </td>
+    <div class="empty-state" *ngIf="!isData && !isLoading">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h3>{{ searchTerm ? 'No encontramos resultados' : 'Aún no hay productos' }}</h3>
+      <p>{{ searchTerm ? 'Prueba con otro nombre, código o marca.' : 'Registra un producto para verlo en esta lista.' }}</p>
+    </div>
 
-          <td>
-            <div class="content-td">
-              {{producto.dt_fecha_creacion | date: 'dd/MM/yyyy'}}
-            </div>
-          </td>
-
-          <td>
-
-            <button
-              class="btn btn-primary"
-              
-              (click)="ModifyBienById(producto.int_producto_id, 'Información Adicional', 'addInfoBien')"
-              >
-              <i class="material-icons"> add_circle_outline</i>
-            </button>
-            
-            <button class="btn btn-primary"
-              (click)="updateProduct(producto.int_producto_id, 'Editar Producto', 'editarProducto')">
-              <i class="material-icons">create</i>
-            </button>
-
-            <button class="btn btn-danger" *ngIf="producto.str_producto_estado === 'ACTIVO'"
-              (click)="deleteProduct(producto.int_producto_id)">
-              <i class="material-icons">delete</i>
-            </button>
-
-
-            <button class="btn btn-Store"
-            *ngIf ="producto.str_producto_estado === 'ACTIVO'"
-            (click)="deleteProduct(producto.int_producto_id)"
-            >
-            <i class="material-icons">store</i>
-            </button>
-
-            <button class="btn btn-loop" *ngIf="producto.str_producto_estado ==='INACTIVO'"
-              (click)="deleteProduct(producto.int_producto_id)">
-              <i class="material-icons"> loop </i>
-            </button>
-          </td>
-
-        </tr>
-
-
-      </tbody>
-    </table>
-
-  </div>
-
-
-</div>
-
-
-<div>
-  <script src="https://cdn.kushkipagos.com/kushki.min.js"></script>
-</div>
-
-
-
+    <div class="pagination-bar" *ngIf="isData">
+      <p aria-live="polite">
+        Mostrando <strong>{{ firstVisibleProduct }}–{{ lastVisibleProduct }}</strong>
+        de <strong>{{ products.length }}</strong> productos
+      </p>
+      <nav class="pagination-controls" aria-label="Paginación del inventario">
+        <button
+          type="button"
+          aria-label="Página anterior"
+          [disabled]="currentPage === 1"
+          (click)="goToPage(currentPage - 1)"
+        >← Anterior</button>
+        <span>Página <strong>{{ currentPage }}</strong> de {{ totalPages }}</span>
+        <button
+          type="button"
+          aria-label="Página siguiente"
+          [disabled]="currentPage === totalPages"
+          (click)="goToPage(currentPage + 1)"
+        >Siguiente →</button>
+      </nav>
+    </div>
+  </section>
+</main>

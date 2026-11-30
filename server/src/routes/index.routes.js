@@ -1,5 +1,6 @@
 import { Router } from "express";
 import  routeProductos  from "../controllers/productos.controllers.js";
+import facturasController from "../controllers/facturas.controllers.js";
 import seguridadRoute from "./seguridad.routes.js"
 const router = Router();
 const url = '/apiv4';
@@ -76,6 +77,8 @@ router.put(url + '/productos/:id', routeProductos.actualizarProducto);
 router.delete(url + '/productos/:id', routeProductos.eliminarProducto);
 router.get(url + "/filtrado/:data", routeProductos.findProductos);
 router.get(url + '/productos/item/:codigo', routeProductos.obtenerProductoCodigo);
+router.get(url + '/facturas', facturasController.listarFacturas);
+router.post(url + '/facturas', facturasController.crearFactura);
 
 
 
