@@ -16,6 +16,6 @@
 export const environment = {
   production: true,
   url: 'http://100.48.145.153:4200/',
-  urlApi: 'https://http://100.48.145.153:8000/apiv4/',
+  urlApi: 'http://100.48.145.153:8000/apiv4/',
   baseUrl: ""
 };
