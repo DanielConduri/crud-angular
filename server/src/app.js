@@ -17,6 +17,8 @@ app.use((req, res, next) => {
 app.use(express.json());  //Para procesar datos en formato json
 const whiteList = [
     "http://localhost:4200",
+    "http://100.48.145.153:4200/",
+    "http://100.48.145.153:4200",
     "http://34.155.83.51/",
     "http://localhost",
     "http://localhost:51769",
